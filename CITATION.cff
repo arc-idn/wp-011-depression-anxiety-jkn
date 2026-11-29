@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this paper, its code or its tables, please cite the working paper as below."
+type: software
+title: "Depression and anxiety in Indonesia’s National Health Insurance, 2015-2024"
+version: "1"
+date-released: 2026-11-29
+url: "https://arcinstitute.or.id/working-papers/11/"
+repository-code: "https://github.com/arc-idn/wp-011-depression-anxiety-jkn"
+license:
+  - CC-BY-4.0
+  - MIT
+authors:
+  - name: "ARC Research Center, Mental Health"
+abstract: "Depression and anxiety are leading contributors to the global burden of mental disorders (Santomauro et al., 2021). The 2018 national survey found depression in 6.1% of people aged 15 years and older. Among people with depression, 9.0% took medication or received medical treatment (Badan Penelitian dan Pengembangan Kesehatan, 2019). The national health insurance scheme, Jaminan Kesehatan Nasional (JKN), pays for most health care. Little is known from JKN claims about how many people the scheme serves for depression, anxiety and stress reactions, where the patients are treated, whether the patients stay in care, what the care costs and which members are missing. The analysis described depression, anxiety and stress reactions in JKN claims from 2015 to 2024. Seven questions cover the number served and the comparison with community estimates, patient characteristics, level of care, continuity, admission and comorbidity, cost, and inequality."
+keywords:
+  - "JKN Services"
+  - "mental health"
+  - "detection and access"
+  - "follow-up after discharge"
+  - "specialist-heavy pathway"
+  - "workforce bottleneck"
+preferred-citation:
+  type: report
+  title: "Depression and anxiety in Indonesia’s National Health Insurance, 2015-2024"
+  authors:
+    - name: "ARC Research Center, Mental Health"
+  institution:
+    name: "ARC Institute"
+  collection-title: "ARC Working Papers"
+  number: "11"
+  volume: 1
+  issue: "2"
+  version: "1"
+  year: 2026
+  month: 11
+  date-published: 2026-11-29
+  url: "https://arcinstitute.or.id/working-papers/11/"
+  license: CC-BY-4.0

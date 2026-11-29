@@ -1,0 +1,213 @@
+# Appendix {.unnumbered}
+
+## A.1 Companion tables {#sec-appendix-companions .unnumbered}
+
+Each table lists values plotted in a Results figure or cited without a display. The tables reproduce chart values so readers can consult the numbers directly.
+
+```{r}
+#| label: tbl-prev-table
+#| tbl-cap: "Companion of @fig-prev: patients served and served rate per 100,000 members, by year"
+t_prev_table()
+```
+
+*Note.* *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: tbl-strata
+#| tbl-cap: "Companion of @fig-strata: diagnostic composition of the patients, highest-priority group, unit is unique patients"
+t_strata()
+```
+
+*Note.* *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: tbl-spec-table
+#| tbl-cap: "Companion of @fig-spec: psychiatric specialist share of hospital claims by year, unit is claims"
+t_spec_table()
+```
+
+*Note.* *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: tbl-care-mix
+#| tbl-cap: "Companion of @fig-care-mix: the pathway that each patient used, unit is unique patients"
+t_care_mix()
+```
+
+*Note.* *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: tbl-fktp-year
+#| tbl-cap: "Companion of @fig-fktp-rate: primary-care claims by year, unit is claims"
+t_fktp_year()
+```
+
+*Note.* The last column gives weighted claims per 100,000 members. The claim is the unit, not the patient. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: tbl-visit-band
+#| tbl-cap: "Companion of @fig-visit-band: distribution of lifetime visit counts, unit is unique patients"
+t_visit_band()
+```
+
+*Note.* Recomputed from the patient table. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: tbl-retention
+#| tbl-cap: "Companion of @fig-retention: year-to-year retention, unit is unique patients"
+t_retention()
+```
+
+*Note.* Patients with at least one later year available for observation. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: tbl-fuh
+#| tbl-cap: "Companion of @fig-fuh: follow-up after inpatient discharge, unit is discharges"
+t_fuh()
+```
+
+*Note.* The 7-day and 30-day windows follow the NCQA follow-up measure after hospitalisation. The figures are not a certified calculation of the measure. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: tbl-severity
+#| tbl-cap: "Companion of @fig-severity: recorded severity of inpatient episodes, unit is inpatient episodes"
+t_severity()
+```
+
+*Note.* Severity is the INA-CBG severity level: 2 mild, 3 moderate, 4 severe; code 1 is an outpatient label and never a severity. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: tbl-los
+#| tbl-cap: "Companion of @fig-los: inpatient length of stay by diagnostic group, unit is inpatient episodes"
+t_los()
+```
+
+*Note.* *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: tbl-comorbid-count
+#| tbl-cap: "Companion of @fig-comorbid-count: count of tracked comorbid conditions, unit is unique patients"
+t_comorbid_count()
+```
+
+*Note.* The count covers five conditions: hypertension, diabetes, ischaemic heart disease, substance use and sleep disorder. A missing diagnosis field is not a diagnosis. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: tbl-comorbid
+#| tbl-cap: "Companion of @fig-comorbid: recorded comorbidity among patients with a hospital claim, unit is unique patients"
+t_comorbid()
+```
+
+*Note.* The analysis reads conditions in hospital claims, so the shares cover patients with a hospital claim, not the full cohort. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: tbl-cost-year
+#| tbl-cap: "Companion of @fig-cost: spending on hospital claims by year, unit is claims"
+t_cost_year()
+```
+
+*Note.* Verified amounts (FKL48), rupiah. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: tbl-cost-group
+#| tbl-cap: "Companion of @fig-cost-group: spending by diagnostic group, unit is claims"
+t_cost_group()
+```
+
+*Note.* Verified amounts (FKL48), rupiah. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: tbl-pareto
+#| tbl-cap: "Companion of @fig-pareto: concentration of spending, unit is unique patients"
+t_pareto()
+```
+
+*Note.* Verified amounts (FKL48), rupiah. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: tbl-repr
+#| tbl-cap: "Companion of @fig-repr: representation of each group among served patients against the share of members"
+t_repr()
+```
+
+*Note.* A ratio of 1.00 means a group is served in proportion to membership, and a ratio below 1.00 means under-representation relative to membership. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: tbl-ses
+#| tbl-cap: "Companion of @fig-ses: served rate by membership segment, unit is unique patients"
+t_ses()
+```
+
+*Note.* *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: tbl-island
+#| tbl-cap: "Companion of @fig-island: served rate by island group, unit is unique patients"
+t_island()
+```
+
+*Note.* *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: tbl-prov
+#| tbl-cap: "Companion of @fig-prov: served rate by province, unit is unique patients"
+t_prov()
+```
+
+*Note.* The numerator uses each patient's largest province code across claims (@sec-data-gate). *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+## A.2 Further tables of the anchor gate {#sec-appendix-gate .unnumbered}
+
+**The appendix shows the held-out anchors, the province-coding assertions and the twelve provinces where the weight disagrees most with published membership. Each table supports a statement in @sec-data-gate.**
+
+```{r}
+#| label: tbl-holdout
+#| tbl-cap: "The held-out anchors, none of which informed the reading"
+t_holdout()
+```
+
+*Note.* Buku Data Sampel BPJS Kesehatan 2015-2020. Every gap is zero. *Source:* BPJS Kesehatan Sample Data, regular sample; published tables of BPJS Kesehatan.
+
+```{r}
+#| label: tbl-assertions
+#| tbl-cap: "Province-coding assertions, exact booleans"
+t_assertions()
+```
+
+*Note.* The assertions are required checks. A failed containment assertion would stop the analysis. *Source:* BPJS Kesehatan Sample Data, regular sample.
+
+```{r}
+#| label: tbl-projection-detail
+#| tbl-cap: "Companion of @fig-projection: the twelve provinces where projection and publication disagree most"
+t_projection_detail()
+```
+
+*Note.* Diagnostic comparison. The weighted household sample is not calibrated on province, so provincial totals can diverge. *Source:* BPJS Kesehatan Sample Data, regular sample; Statistik JKN.
+
+## A.3 Where the exhibits of the earlier edition went {#sec-appendix-map .unnumbered}
+
+**Every table and figure of the earlier edition is kept, and @tbl-exhibit-map gives the current location of each exhibit.** The earlier edition numbered its tables from 1 to 47 and its figures by name. The numbers behind each exhibit are written to the files named in the last column when the paper is rendered.
+
+```{r}
+#| label: tbl-exhibit-map
+#| tbl-cap: "Exhibits of the earlier edition and their place in this edition"
+# Reads data/exhibit_map.csv (made when the paper was restructured); the second column is the title as printed in the earlier edition.
+tab(utils::read.csv("data/exhibit_map.csv", check.names = FALSE, stringsAsFactors = FALSE))
+```
+
+*Note.* The conceptual figure of the pathway and the table of headline numbers are new in this edition; the headline box of the earlier edition is the table of headline numbers. *Source:* this study.
+
+{{< include sections/s_codemap.qmd >}}
+
+## A.5 Revision history {#sec-appendix-revisions .unnumbered}
+
+**The paper is revised in numbered editions, and the table lists what changed in each edition.** The table numbers in the rows of the earlier editions are the numbers of those editions (Appendix A.3).
+
+```{r}
+#| label: revision-history
+#| results: asis
+#| echo: false
+# Revision history table. Editions 1 to 5 are as published; the row of the present edition lists the corrections, old to new, with the new figures read from the number register.
+source(file.path("R", "10_revisions.R"))
+cat(paste(c("| Edition | Date | What changed |", "|---|---|---|", ROWS_OLD, row6, row7, row8), collapse = "\n"), "\n")
+```

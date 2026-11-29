@@ -1,0 +1,82 @@
+{
+ "tree": [
+  [
+   "code/R/07_figures.R",
+   "five outpatient contacts",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "code/R/08_tables.R",
+   "2 visits",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "paper/sections/p06_results.qmd",
+   "eight hospital claims",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "code/R/08_tables.R",
+   "2 was",
+   "FKL23 severity code value ('code 2 was labelled moderate'), not a count"
+  ],
+  [
+   "code/R/08_tables.R",
+   "4 was",
+   "FKL23 severity code value ('code 4 was never counted'), not a count"
+  ],
+  [
+   "code/R/severity_costs.R",
+   "2 was",
+   "FKL23 severity code value ('code 2 was shown as moderate'), not a count"
+  ],
+  [
+   "code/R/sql_engine/01_engine_depression_anxiety.R",
+   "2 was",
+   "FKL23 severity code value ('code 2 was called moderate'), not a count"
+  ],
+  [
+   "code/R/sql_engine/02_anchor_gate.R",
+   "6 of 50 passing",
+   "number of anchor checks of the engine gate, not people"
+  ]
+ ],
+ "render": [
+  [
+   "text",
+   "2 was",
+   "them mild, moderate and severe, so code",
+   "reviewed 29 Nov 2026: proportion, category, definition or edition number, not a count of people"
+  ],
+  [
+   "text",
+   "4 was",
+   "labelled moderate, code 3 severe, code",
+   "reviewed 29 Nov 2026: proportion, category, definition or edition number, not a count of people"
+  ],
+  [
+   "text",
+   "eight hospital claims",
+   "ic specialists delivered about seven of",
+   "reviewed 29 Nov 2026: proportion, category, definition or edition number, not a count of people"
+  ],
+  [
+   "text",
+   "2 visits",
+   "he patients, and the median patient has",
+   "reviewed 29 Nov 2026: proportion, category, definition or edition number, not a count of people"
+  ],
+  [
+   "text",
+   "2 visits",
+   "",
+   "reviewed 29 Nov 2026: proportion, category, definition or edition number, not a count of people"
+  ],
+  [
+   "text",
+   "five outpatient contacts",
+   "One admission costs what twenty-",
+   "reviewed 29 Nov 2026: proportion, category, definition or edition number, not a count of people"
+  ]
+ ]
+}

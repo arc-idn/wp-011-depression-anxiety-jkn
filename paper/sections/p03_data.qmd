@@ -1,0 +1,107 @@
+# Data {#sec-data}
+
+## Source and sample design {#sec-data-source}
+
+**The paper identifies patients in the regular sample of the BPJS Kesehatan Sample Data, a sample of about one per cent of JKN households.** The sample data contain BPJS Kesehatan member records, primary-care claims and hospital claims. BPJS Kesehatan released the data for research with PSTV15, the national weight used to project the sample to all members [@fatimah2025]. The sample includes `r N$n_members$text` sampled members with member records and claims from 2015 to 2024. The retrospective analysis uses repeated annual cross-sections of routinely collected insurance claims over one closed decade. The paper uses `r N$n_obj$text` summary tables compiled by first counting the claims. The paper also reads the hospital claims of the `r N$n_hosp$text` patients with a hospital claim as individual rows, without any decision (@sec-methods).
+
+## Cohort and case definition {#sec-data-cohort}
+
+**A patient is a sampled member with at least one claim coded ICD-10 F32, F33, F40, F41 or F43, and the cohort has `r N$n_cohort$text` patients.** The codes are depressive episode (F32), recurrent depressive disorder (F33), phobic anxiety disorders (F40), other anxiety disorders (F41), and reaction to severe stress and adjustment disorders (F43). A hospital claim qualifies when one diagnosis field carries a listed code. A primary-care claim qualifies when the claim diagnosis carries a listed code. The period is 2015 to 2024. @tbl-cohort-flow shows how the cohort was selected from the sampled members. Of the `r N$n_hosp$text` patients with a hospital diagnosis, `r N$n_primary_pos$text` have the diagnosis in the primary position. In primary care, `r N$n_fktp_dx$text` patients have a diagnosis, so the cohort is the union of the two routes. Each patient is assigned to the highest applicable diagnostic group in the order depression, anxiety and phobic disorders, and stress and adjustment reactions.
+
+```{r}
+#| label: tbl-cohort-flow
+#| tbl-cap: "Cohort assembly from the sampled members to the patients, unit is unique sampled people"
+t_cohort_flow()
+```
+
+*Note.* Routes overlap, and the cohort is the union of the routes. The primary-position row gives a stricter floor within the hospital route. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+**The cohort includes the half of hospital patients with the diagnosis in a secondary position.** A definition using only the primary field would halve the hospital group (`r N$n_primary_pos$text` of `r N$n_hosp$text` patients). The primary-field definition would also miss mental disorders recorded alongside physical complaints, a presentation primary care and general hospital care are meant to detect. The primary-field definition would count a mental disorder only when the disorder is the reason for the visit.
+
+**Severe mental illness falls outside the cohort's case definition and is counted only to size the exclusion.** Psychosis and schizophrenia (F20-F29) account for `r N$n_psy_excl$text` sampled patients, and bipolar and manic disorders (F30 and F31) account for `r N$n_bip_excl$text` (@tbl-excluded). The conditions have a different care pathway and service configuration, and the same programme analyses the conditions separately. The exclusion is clean at the level of the case definition but not at the level of the person. Among patients with a hospital claim, `r N$co_psy$text` also carry a psychosis or schizophrenia code somewhere in the claims, and `r N$co_bip$text` carry a bipolar code (@sec-rq5-comorbid). Patients with a co-occurring code are in the cohort because the patients also carry a qualifying depression or anxiety code.
+
+```{r}
+#| label: tbl-excluded
+#| tbl-cap: "Conditions outside the case definition and the size of each exclusion, unit is unique sampled patients"
+t_excluded()
+```
+
+*Note.* The conditions are counted separately to size the exclusion and never enter the cohort definition. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+## Definitions and measures {#sec-data-measures}
+
+**Each table and figure names the single unit of analysis for each measure.** A *patient* is a unique person counted once across the decade. Patients are the unit for the served rate, demography, geography, retention, mortality, cost concentration and equity. A *claim* or *visit* is one service event, so a patient can contribute multiple claims. Claims are the unit for the specialist share, use of services and cost. An *inpatient episode* is one admission. Episodes are the unit for length of stay, severity and case fatality. A patient is *served in a year* if the patient has at least one qualifying claim during the year, and the patient is *new* in the year of the first qualifying claim. The year 2015 is left-censored, so the paper does not report new patients for 2015. A *served rate* is weighted patients per 100,000 members and is never a prevalence. Cost is the verified amount of the hospital claim (variable FKL48) in rupiah. *Psychiatric specialist* refers to claims at a mental hospital (FKL09 coded 18) or a psychiatric clinic.
+
+## What the anchor gate found {#sec-data-gate}
+
+**The sample reproduces all `r N$gate_n_w$text` aggregates that BPJS Kesehatan published about the sample, and only the weighted reading of the published tables makes the match possible.** Before estimation, an anchor gate reproduced `r N$gate_n$text` published aggregates from the sample at zero tolerance (@tbl-gate-summary). Two of the three blocks can fail. Matching published sample aggregates validates the sample universe, the weight and the reading. Exact assertions check province coding. The third block compares the weighted projection with published administrative membership. The comparison is reported without a gate because a weighted sample projection and an administrative headcount measure different quantities. Forcing agreement between the quantities would test nothing.
+
+```{r}
+#| label: tbl-gate-summary
+#| tbl-cap: "Anchor gate: structure and result"
+t_gate_summary()
+```
+
+*Note.* The weight projection block is a diagnostic. *Source:* Buku Data Sampel BPJS Kesehatan 2015-2020 and Statistik JKN; the sample data of BPJS Kesehatan, regular sample.
+
+**The published member tables report weighted counts rescaled to the sample size, and treating the counts as raw sample counts misstates the membership composition by up to nine percentage points.** The "Jumlah" (number) column adds up to almost exactly the release's sample size of `r N$gate_sample_size$text` members, so the total looks like a count of sampled people. A sentence above the table describes the entries as weighted against the population. The analysis tested both readings against the microdata. In the 2019-2020 sample, the raw reading gives `r N$t2_raw_apbn$text` nationally subsidised PBI APBN members (`r N$t2_raw_share$text` of members), while the weighted reading gives `r N$t2_w_apbn$text` members (`r N$t2_w_share$text` of members), and the published figure is `r N$t2_w_apbn$text` (@tbl-reading). Elsewhere, the publication uses the raw reading for members registered in 2019 and 2020 and for visits, reporting literal row counts. Only a test against the data distinguishes where each reading applies.
+
+```{r}
+#| label: tbl-reading
+#| tbl-cap: "Two readings of one published table, and the reading that the publication used"
+t_reading()
+```
+
+*Note.* Buku Data Sampel BPJS Kesehatan 2015-2020, Table 5, printed page 26. Only the weighted reading reproduces the published column. *Source:* BPJS Kesehatan Sample Data, regular sample; published tables of BPJS Kesehatan.
+
+**The analysis held out `r N$gate_hold_w$text` of the `r N$gate_n_w$text` anchors when choosing the reading, and all held-out anchors reproduced exactly.** The sex breakdown in Table 4 determined the reading, and the segment and ward-class rows in Table 5 confirmed the choice. Table 6 (the primary-care facility of registration), Table 10 (hospital visits by facility ownership) and the visit totals played no part in choosing the reading (@tbl-holdout). The probe substituted the raw reading for the weighted reading, and the gate rejected `r N$probe_rej$text` of the `r N$gate_n_w$text` anchors (@tbl-probe). A gate that has never been observed to fail is not evidence, because a check that passes everything looks the same as a check that works. The `r N$probe_acc$text` anchors the probe still accepts are the published raw counts. The published raw counts serve as the control, showing the substitution changed only the intended anchors.
+
+```{r}
+#| label: tbl-probe
+#| tbl-cap: "Corruption probe with the raw reading substituted for the weighted reading"
+t_probe()
+```
+
+*Note.* A probe that rejects nothing would mean that the gate cannot tell the two readings apart. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+**The transposition of Papua and Papua Barat in one release wave does not reach the denominator of the paper, and the transposition does reach the numerator.** The 2017-2018 release wave lists weighted membership of `r N$p91$text` for Papua Barat (code 91) and `r N$p94$text` for Papua (code 94). Published membership for 2018 is `r N$pub_pb$text` for Papua Barat and `r N$pub_pp$text` for Papua. Swapping the two codes brings both provinces within six per cent of the published figures, whereas without the swap code 91 shows `r N$p91_pct$text` of the published membership of Papua Barat. The general-population denominator uses each member's latest record. No member's latest record comes from the 2017-2018 wave, so the denominator never uses the transposed values (@tbl-assertions in Appendix A.2). The numerator uses the numerically largest province code across a patient's claims. For members who moved, the larger code takes precedence over the current code, and code 94 is larger than code 91. In the cohort, `r N$pm_n$text` patients (`r N$pm_pct$text` of the cohort) have a different province in the claims than in the member record (@tbl-prov-mismatch). Using the province from the member record instead moves the served rate of Papua Barat from `r N$pm_pb_old$text` to `r N$pm_pb_new$text` per 100,000, and the largest change in a provincial numerator is `r N$pm_max$text`, in Gorontalo. Provincial rankings stay the same, while individual provincial rates move by up to a sixth. Every provincial figure in the paper uses the largest province code across each patient's claims.
+
+```{r}
+#| label: tbl-prov-mismatch
+#| tbl-cap: "Province defined differently in the numerator and in the denominator"
+t_prov_mismatch()
+```
+
+*Note.* The numerator uses the largest province code across the patient's claims, and the denominator uses the province in the member-record snapshot. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; this study.
+
+**The sampling weight projects national membership about fifteen per cent above the published administrative total, and the excess varies by province.** The median ratio of projected to published membership is `r N$proj_med$text` across `r N$proj_n$text` provinces, with ratios from `r N$proj_min$text` to `r N$proj_max$text` (@tbl-projection, @fig-projection). Calibration uses sex, age group and membership segment and leaves province out, so provincial totals can differ from published totals. A uniform over-projection would cancel out of every rate because the same factor would apply to the numerator and denominator. Variation from `r N$proj_min$text` to `r N$proj_max$text` does not cancel. The weight alone can therefore displace a provincial rate by up to a sixth in either direction, in addition to the province-definition effect. Provincial rankings survive the displacement, and individual provincial values are not precise to better than about a fifth. Using weighted sample membership as the denominator gives an internally consistent rate, but the rate gives no count of people. Multiplying a provincial rate by the province's true membership would give a count off by up to a third in either direction.
+
+```{r}
+#| label: tbl-projection
+#| tbl-cap: "Weighted projection against published provincial membership, 2019"
+t_projection()
+```
+
+*Note.* The comparison sets the 2019-2020 release wave against Statistik JKN, Table 1.3, printed page 15. The comparison is a diagnostic and has no gate. The twelve largest disagreements are in @tbl-projection-detail. *Source:* BPJS Kesehatan Sample Data, regular sample; Statistik JKN.
+
+```{r}
+#| label: fig-projection
+#| fig-cap: "**The sampling weight projects more members than published in most provinces and fewer in a few.** Weighted membership of the 2019-2020 wave divided by published membership for 2019, by province code. The horizontal line is exact agreement. Companion: @tbl-projection-detail. Source: BPJS Kesehatan Sample Data, regular sample; Statistik JKN."
+#| fig-width: 8
+#| fig-height: 4.2
+f_projection()
+```
+
+**Two published tables do not reproduce, and each carries a mechanism named in the source and not a tolerance widened to fit.** The segment breakdown of visits differs by two to seven per cent because the publication uses the member's segment at the visit, while the sample data use the membership snapshot. Members move between segments when formal employment starts or ends. The tables of the ten most common diagnoses differ by up to six per cent, with two adjacent ranks swapped. The total row count of the same file reproduces to the unit, locating the difference in diagnosis-code cleaning and not in a different population. Neither difference affects the paper. The case definition matches five ICD-10 prefixes across diagnosis fields, so cleaning that moves a code between adjacent ranks leaves the case definition unaffected. Every figure by segment uses the member's recorded segment for stratification.
+
+## Other data checks and defects {#sec-data-defects}
+
+**The checks found nine defects, and every defect changed what the paper states.** @tbl-defects lists the defects and how each was addressed. Two defects altered conclusions as well as wording. The first visit-band table would have shown one visit for every patient, whereas `r N$visit_single$text` of the patients had one visit. The province transposition would have gone unnoticed because swapping provinces produces a plausible number in a plausible table. The gate exposed the transposition only by comparing provincial membership with a published figure, and one province returned `r N$p91_pct$text`.
+
+```{r}
+#| label: tbl-defects
+#| tbl-cap: "Data-quality defects found in the checks of the cohort, and how each defect was handled"
+t_defects()
+```
+
+*Note.* The first seven defects surfaced during recounting and setup of the anchor gate, and the last two during rebuilding of the paper's tables. *Source:* this study.

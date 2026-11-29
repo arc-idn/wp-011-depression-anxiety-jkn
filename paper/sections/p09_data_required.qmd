@@ -1,0 +1,10 @@
+# Data still required {#sec-data-required}
+
+**Six kinds of data absent from claims would turn the paper's descriptions into answers.** Each data type is paired with the hypothesis the data would settle.
+
+1. **A community survey linked to claims** (H1): matching the same people across both sources would show the share of people with depression who are served, replacing a comparison of aggregates.
+2. **Dispensing of antidepressants and other medicines** (H4): measuring continuity of drug treatment requires dispensing records. A patient who collects a medicine without a claim appears to have left care.
+3. **A complete record of deaths and the cause and age at death** (H5): crude mortality counts only deaths known to the scheme. A standardised mortality ratio needs the cause and age of every death.
+4. **Complete primary-care encounters, a reliable referral link and district-level supply of psychiatrists and community services** (H3, H7): capitation leaves only a partial record of primary-care contacts. Supply data would show whether the low served rate in the east reflects an absence of services.
+5. **Household income or wealth** (H7): membership segment is a proxy. A wealth index from a survey linked to members would allow a true measure of inequality.
+6. **A full extract of claims with the sampling units and design strata** (H1 to H7): calculating design-based confidence intervals and district rates requires the sampling units and design strata.

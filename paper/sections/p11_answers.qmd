@@ -1,0 +1,15 @@
+# Answers to the research questions {#sec-answers}
+
+**RQ1. How many people are served, and how does the number compare with the community?** In 2024, JKN served `r N$w24$text` weighted patients at `r N$rate24$text` per 100,000 members, `r N$rate_fold$text` times the 2015 rate. The served rate is `r N$gap_dep$text` times lower than the Riskesdas estimate of depression and `r N$gap_mee$text` times lower than the estimate of mental-emotional disorder, a comparison of magnitude.
+
+**RQ2. Who are the patients?** Anxiety and phobic disorders make up `r N$strata_anx$text` of patients and depression `r N$strata_dep$text`. Compared with JKN membership, patients are more often female (`r N$fem_pat$text` against `r N$fem_gen$text`), younger (`r N$u18_pat$text` under 18 years against `r N$u18_gen$text`, and `r N$o60_pat$text` aged 60 years and older against `r N$o60_gen$text`), and self-paying (`r N$pbpu_pat$text` against `r N$pbpu_gen$text`). Patients are less often centrally subsidised (`r N$apbn_pat$text` against `r N$apbn_gen$text`) and less often live in Maluku and Papua (`r N$mp_pat$text` against `r N$mp_gen$text`).
+
+**RQ3. At which level of care are the patients seen?** Psychiatric specialists deliver `r N$spec24$text` of hospital claims in 2024, `r N$cm_prim$text` of patients are managed only in primary care, and `r N$cov_hosp$text` have no primary-care claim. Primary care carries `r N$fk_share24$text` of qualifying claims.
+
+**RQ4. Do patients stay in care?** Of the patients, `r N$visit_single$text` have one visit in ten years, and `r N$ret_single_pct$text` of patients who could be observed in a later year appear in one calendar year only. An outpatient contact follows `r N$fuh7$text` of inpatient discharges within 7 days and `r N$fuh30$text` within 30 days.
+
+**RQ5. What happens to the patients who are admitted?** Inpatient admissions account for `r N$inp_share$text` of hospital claims. Depression admissions last a mean of `r N$los_dep$text` days and anxiety admissions `r N$los_anx$text` days. None of the five tracked conditions is recorded for `r N$co_none$text` of the patients with a hospital claim, and crude mortality is `r N$mort_crude$text`.
+
+**RQ6. What does the care cost the scheme?** The verified amount totalled IDR `r N$ct_total$text` billion over 2015 to 2024, including IDR `r N$ct24$text` billion in 2024. Admissions cost `r N$uc_ratio$text` times a psychiatric outpatient claim, with inpatient care accounting for `r N$inp_spend_share$text` of spending and the costliest 1% of patients for `r N$pareto1$text`.
+
+**RQ7. How unequal is access?** The served rate per 1,000 members is `r N$ses_pbpu$text` for self-paying and `r N$ses_apbn$text` for centrally subsidised members, a `r N$ses_ratio$text`-fold difference. The served rate is `r N$isl_mp$text` per 100,000 members in Maluku and Papua against `r N$isl_sul$text` in Sulawesi and `r N$isl_java$text` in Java, and provincial rates span `r N$prov_fold$text`-fold.

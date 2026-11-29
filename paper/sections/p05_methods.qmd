@@ -1,0 +1,50 @@
+# Methods {#sec-methods}
+
+## Units, weights and denominators {#sec-methods-units}
+
+**All national figures are weighted projections of sample counts, and every table names the unit counted.** The analysis uses the national weight PSTV15 to produce weighted patient and claim counts. Sample (raw) counts appear beside weighted counts where sample size matters. The annual served rate per 100,000 members divides the weighted number of patients served in a year by JKN membership in the same year. The membership series uses the published year-end total for 2015 to 2019 and a total rounded to 10,000 for 2020 to 2024. No published source for the 2020 to 2024 total could be checked (@sec-data-defects). For each province, island and membership segment, the analysis divides weighted patients ever served from 2015 to 2024 by weighted members of the regular sample, using the latest record for each member. The resulting cumulative served rates are therefore not comparable with the national annual rate.
+
+## Outcomes {#sec-methods-outcomes}
+
+**The same patient and claim tables supply the outcomes for every research question.** RQ1 describes patients served per year and new patients per year per 100,000 members, examines diagnostic group, and compares the 2024 served rate with the Riskesdas estimates for depression and mental-emotional disorder. RQ2 uses the distribution of patients by diagnostic group, sex, age group, membership segment, ward class and island, compared with the distribution of regular-sample members. RQ3 uses the psychiatric specialist share of hospital claims, the combination of care levels each patient used, annual counts of primary-care patients and claims, and the claim referral field. RQ4 measures visits per patient, gaps between visits and the share of patients seen again in a later calendar year. Using the NCQA definition, RQ4 also measures outpatient mental-health contact within 7 and 30 days of psychiatric inpatient discharge [@ncqa2024]. RQ5 uses the inpatient share of hospital claims, the recorded severity level of an inpatient episode, and length of stay. FKL23 records the INA-CBG severity level as 2 for mild, 3 for moderate and 4 for severe. RQ5 also uses eight comorbid conditions identified in hospital-claim diagnosis fields and mortality recorded in the membership file and in hospital. RQ6 uses the verified amount of hospital claims (@sec-methods-cost), and RQ7 uses the equity measures of @sec-methods-equity.
+
+## Cost {#sec-methods-cost}
+
+**Cost is the verified amount of hospital claims in rupiah, so cost excludes primary-care capitation and medicines bought outside claims.** Cost uses the amount BPJS Kesehatan verifies (FKL48) only for hospital claims with a qualifying diagnosis and an amount above zero. The summary tables total FKL48, and raw hospital claims reproduce the cost table's annual claim counts and costs in billions of rupiah. Weighted cost is reported in IDR billion by claim setting (outpatient and inpatient), diagnostic group and INA-CBG package. Spending concentration is the share of total spending by the 1%, 5%, 10% and 20% of patients with the highest spending. Capitation pays for primary-care visits, and the visits carry no claim amount.
+
+## Equity measures {#sec-methods-equity}
+
+**Both measures of inequality use JKN membership in the regular sample as the reference.** The *representation ratio* of a group divides the group's share among patients by the group's share among members. A ratio below 1 means the group is under-represented among patients. The *served rate* of a group is the weighted number of patients ever served per 1,000 or 100,000 members of the group. Membership segment groups members by the source of the contribution. The analysis uses membership segment as a proxy for income because claims lack a household wealth index.
+
+## Inference and assumptions {#sec-methods-assumptions}
+
+**The descriptive analysis reports no confidence intervals or models.** @tbl-assumptions lists the assumptions behind the figures. The analysis variables lack the primary sampling unit or stratum, so design-based confidence intervals cannot be computed. Each percentage is a weighted point estimate with the raw denominator alongside. The weights produce national projections, but the weight projects about fifteen per cent more members than published (@sec-data-gate). The analysis tests each hypothesis in @sec-framework by comparing the hypothesis's prediction with the tables.
+
+```{r}
+#| label: tbl-assumptions
+#| tbl-cap: "Assumptions that shape the numbers, and what follows if one is wrong"
+tab(data.frame(
+  Assumption = c("A qualifying claim carries F32, F33, F40, F41 or F43 in any diagnosis field of a hospital claim, or in the diagnosis of a primary-care claim",
+                 "Patients are weighted with the national weight PSTV15",
+                 "The membership totals that divide the annual rates are published year-end totals, rounded for 2020 to 2024",
+                 "Province of the patient is the largest province code across the claims of the patient",
+                 "Comorbid conditions are read in hospital claims only, and a missing diagnosis field is not a diagnosis",
+                 "The Riskesdas estimates are a benchmark of magnitude and not a denominator",
+                 "The membership segment orders members by income",
+                 "Mortality is crude and records deaths known to the scheme",
+                 "Follow-up is an outpatient mental-health contact that appears in claims"),
+  `Where it matters` = c("Served numbers and every table", "Every weighted count", "Annual rates, @tbl-gap", "RQ7, @tbl-prov",
+                         "RQ5", "RQ1, @tbl-gap", "RQ7", "RQ5", "RQ4"),
+  `If the assumption is wrong` = c("Served numbers are too high where a code is only a secondary diagnosis",
+                       "Totals move; shares within the cohort change little",
+                       "The rates are scaled up or down by the error and the shape is unchanged",
+                       "Provincial rates move by up to a sixth, and rankings survive",
+                       "Comorbidity is understated, and shares are over the patients with a hospital claim",
+                       "The gap to the community is larger or smaller; the order of magnitude stays",
+                       "The gradient could differ within a segment",
+                       "Mortality is understated and is not age-standardised",
+                       "Contact outside claims, for example a home visit, is missed"),
+  check.names = FALSE))
+```
+
+*Note.* PSTV15, national weight; INA-CBG, Indonesian case-based groups. *Source:* this study.

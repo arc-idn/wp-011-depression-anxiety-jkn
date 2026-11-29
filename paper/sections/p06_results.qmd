@@ -1,0 +1,449 @@
+# Results {#sec-results}
+
+**@tbl-headline summarises the findings in eight numbers, and the following sections answer the seven research questions in order.**
+
+```{r}
+#| label: tbl-headline
+#| tbl-cap: "Eight headline numbers of the paper"
+t_headline()
+```
+
+*Note.* The last column gives the unit of each number. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15; the study.
+
+## RQ1: How many people are served, and how does the number compare with the community? {#sec-rq1}
+
+### Patients served per year {#sec-rq1-trend}
+
+**The weighted number of patients served rose from `r N$w15$text` in 2015 to `r N$w24$text` in 2024, and the served rate rose from `r N$rate15$text` to `r N$rate24$text` per 100,000 members.** The number of patients grew `r N$w_fold$text`-fold while JKN membership grew by `r N$mem_growth$text`; the served rate therefore grew `r N$rate_fold$text`-fold, rather than rising only because the denominator grew (@fig-prev). The rate was `r N$rate19$text` in 2019 and `r N$rate20$text` in 2020, then rose annually to `r N$rate21$text` in 2021, `r N$rate22$text` in 2022, `r N$rate23$text` in 2023 and `r N$rate24$text` in 2024.
+
+```{r}
+#| label: fig-prev
+#| fig-cap: !expr 'paste0("**The served rate rose from ", N$rate15$text, " to ", N$rate24$text, " per 100,000 members, with a pause in 2020.** Weighted unique patients each year per 100,000 JKN members; the band marks 2020 and 2021. The rate is disease reaching care and not disease existing. Companion: @tbl-prev-table. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-width: 8
+#| fig-height: 5
+f_prev()
+```
+
+**The served rate fell by `r N$pand_drop$text` in 2020 and then rose by `r N$yoy21$text` in 2021, a path consistent with a rise in distress offsetting the restriction of contact during the pandemic.** The pandemic raised the global prevalence of depressive and anxiety disorders in 2020 [@santomauro2021], while a claims series records only people who reach a service. The data support the interpretation but cannot prove the interpretation, and the analysis does not separate rising distress from restrictions on contact.
+
+### New patients {#sec-rq1-new}
+
+**New patients per 100,000 members rose from `r N$inc16$text` in 2016 to `r N$inc24$text` in 2024, and `r N$new_share24$text` of the patients served in 2024 were at the first qualifying claim of the sample.** A new patient is a member whose first qualifying claim falls in the year (@fig-incidence). Because the series counts first appearances, cohort accumulation cannot explain the rise. The rise indicates more distress, more detection or both, and the claims cannot distinguish among the three possibilities. Counting first appearances in a sample starting in 2015 also overstates new patient counts in the early years.
+
+```{r}
+#| label: fig-incidence
+#| fig-cap: !expr 'paste0("**New patients per 100,000 members rose from ", N$inc16$text, " in 2016 to ", N$inc24$text, " in 2024, with the same acceleration after 2021 as the served rate.** A patient is counted once, in the year of the first qualifying claim; 2015 is left out because every patient of 2015 is new by construction. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-width: 8
+#| fig-height: 4.5
+f_incidence()
+```
+
+### The diagnostic mix {#sec-rq1-mix}
+
+**Anxiety and phobic disorders overtook depression as the larger group in `r N$mix_cross$text`, and the weighted anxiety group grew `r N$anx_fold$text`-fold from 2015 to 2024 against `r N$dep_fold$text`-fold for depression.** The anxiety group had `r N$anx15$text` weighted patients in 2015 against `r N$dep15$text` for depression, and `r N$anx24$text` against `r N$dep24$text` in 2024 (@fig-mix-time). F41 for other anxiety disorders alone accounts for `r N$sub_f41$text` of all claims (@sec-rq2-composition). A broad code, easy to apply, grew faster than narrower codes, so the divergence is better read as a change in recorded diagnoses. The divergent growth does not establish a change in people’s conditions.
+
+```{r}
+#| label: fig-mix-time
+#| fig-cap: !expr 'paste0("**Anxiety and phobic disorders overtook depression as the larger diagnostic group in ", N$mix_cross$text, ".** Weighted patients each year by highest-priority diagnostic group, thousands. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-width: 8
+#| fig-height: 4.6
+f_mix_time()
+```
+
+### The gap to the community {#sec-rq1-gap}
+
+**The served rate of `r N$rate24$text` per 100,000 members in 2024 is `r N$gap_dep$text` times lower than the Riskesdas estimate of depression and `r N$gap_mee$text` times lower than the estimate of mental-emotional disorder. The comparison is one of orders of magnitude.** The Riskesdas estimates are `r N$c_ri_dep100k$text` per 100,000 people aged 15 years and older for depression and `r N$c_ri_mee100k$text` for mental-emotional disorder (@tbl-gap) [@riskesdas2019]. The served and survey figures differ in several ways. The served rate denominator is scheme members of all ages, while the survey denominator is people aged 15 years and older. The survey measures point prevalence of depression by interview and of mental-emotional disorder by symptom scale. The claims count contact within a year with a billed diagnosis in three diagnostic groups. The claims record `r N$cover_dep$text` of the number of people implied by the survey estimate of depression, and the comparison supports only a statement about magnitude.
+
+```{r}
+#| label: tbl-gap
+#| tbl-cap: "Served rate against the community estimates of Riskesdas, per 100,000 people"
+t_gap()
+```
+
+*Note.* Riskesdas 2018 estimates are for ages 15 years and older and are point prevalence. The served figure covers all ages and reflects contact within a year. The comparison is one of magnitude, and the denominators are not equivalent. *Source:* BPJS Kesehatan Sample Data, regular sample, 2024; Riskesdas 2018 [@riskesdas2019].
+
+## RQ2: Who are the patients? {#sec-rq2}
+
+### Diagnostic composition and overlap {#sec-rq2-composition}
+
+**Anxiety and phobic disorders are `r N$strata_anx$text` of the patients, depression `r N$strata_dep$text` and stress and adjustment reactions `r N$strata_str$text`.** The shares are weighted, with the patient in the highest-priority diagnostic group as the unit (@fig-strata). The finer breakdown shows that one code accounts for most of the anxiety group. F41 (other anxiety disorders) accounts for `r N$sub_f41$text` of all claims; figures for depressive episode (F32), phobic disorder (F40), recurrent depression (F33) and stress and adjustment reaction (F43) are `r N$sub_f32$text`, `r N$sub_f40$text`, `r N$sub_f33$text` and `r N$sub_f43$text`, respectively (@tbl-subtype). With six claims in ten carrying a residual code, the coding adds little clinical information beyond the broad group. The analysis therefore uses the three diagnostic groups and does not interpret changes within a group.
+
+```{r}
+#| label: fig-strata
+#| fig-cap: "**Anxiety and phobic disorders, not depression, are the larger group of patients.** Share of the cohort by highest-priority diagnostic group, weighted; the label gives the share and the sample size. Companion: @tbl-strata. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 3.8
+f_strata()
+```
+
+```{r}
+#| label: tbl-subtype
+#| tbl-cap: "Specific diagnoses recorded, unit is claims"
+t_subtype()
+```
+
+*Note.* Qualifying claims of primary care and hospital care. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+**A depression code and an anxiety code appear together in `r N$ov_both$text` hospital patients, `r N$ov_pct$text` of the hospital patients with either code.** The overlap counts hospital patients with both codes in hospital claims (@tbl-overlap). After recording one diagnosis, a clinician may have little reason to record the second on the same claim, so the overlap may understate how often the two conditions occur together.
+
+```{r}
+#| label: tbl-overlap
+#| tbl-cap: "Depression and anxiety codes within the same hospital patients, unit is unique patients"
+t_overlap()
+```
+
+*Note.* Hospital claims of the patients with a hospital claim; patients with a stress and adjustment code only are in neither row. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+### Age and sex {#sec-rq2-agesex}
+
+**Patients are younger, more often female and less often subsidised by the national budget than scheme members.** Women are `r N$fem_pat$text` of the patients against `r N$fem_gen$text` of the members, patients under 18 years are `r N$u18_pat$text` against `r N$u18_gen$text`, and patients aged 60 years and older are `r N$o60_pat$text` against `r N$o60_gen$text` (@tbl-table1). Centrally subsidised members are `r N$apbn_gen$text` of the members and `r N$apbn_pat$text` of the patients, and self-paying members are `r N$pbpu_pat$text` of the patients against `r N$pbpu_gen$text` of the members. Maluku and Papua account for `r N$mp_pat$text` of patients against `r N$mp_gen$text` of members.
+
+```{r}
+#| label: tbl-table1
+#| tbl-cap: "Characteristics of the patients against the JKN membership, weighted column percentages"
+t_table1()
+```
+
+*Note.* The columns show primary-care patients, hospital patients, all patients and JKN members of the regular sample. Diagnostic groups have no member counterpart. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+**The distribution of patients by age peaks in the thirties and forties and falls after 60 years, so the served population is not an elderly population.** Of the patients, `r N$a3044_pat$text` are aged 30 to 44 years, the largest age group, and `r N$o60_pat$text` are aged 60 years and older (@fig-agesex). Two explanations agree with the data, but the data cannot distinguish the explanations. Older adults may present less often, or the distress of older adults may be recorded under a physical complaint, and a somatic presentation lowers recognition by primary-care physicians [@kirmayer1993]. Women are `r N$fem_pat$text` of the patients with a representation ratio of `r N$fem_repr$text`. Depression is diagnosed about twice as often in women as in men in national samples (an odds ratio of `r N$c_salk_or$text`) [@salk2017], so the direction agrees with the epidemiology and does not by itself show a difference in access.
+
+```{r}
+#| label: fig-agesex
+#| fig-cap: "**Served patients peak in the thirties and forties and not in old age.** Weighted distribution of the cohort by age group within each sex, unit is unique patients. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4.8
+f_agesex()
+```
+
+## RQ3: At which level of care are the patients seen? {#sec-rq3}
+
+### Psychiatric specialists and the levels of care {#sec-rq3-levels}
+
+**The psychiatric specialist share of hospital claims rose from `r N$spec15$text` in 2015 to `r N$spec_peak$text` in `r N$spec_peak_yr$text`, and the share has stood between `r N$spec_lo$text` and `r N$spec_hi$text` since 2021.** A specialist claim is a claim made at a mental hospital or a psychiatric clinic (@fig-spec). The share was `r N$spec24$text` in 2024, so psychiatric specialists delivered about seven of eight hospital claims for depression, anxiety and stress reactions. Guidance for depression and anxiety is written for non-specialised primary-care workers [@keynejad2018]. A pathway routing most hospital claims to specialists depends on the number of psychiatric specialists. The supply of psychiatrists by district is not in the claims (@sec-data-required).
+
+```{r}
+#| label: fig-spec
+#| fig-cap: !expr 'paste0("**The psychiatric specialist share of hospital claims rose from ", N$spec15$text, " in 2015 to ", N$spec_peak$text, " in ", N$spec_peak_yr$text, " and has stood between ", N$spec_lo$text, " and ", N$spec_hi$text, " since 2021.** Claims at a mental hospital or at a psychiatric clinic as a share of all hospital claims of the cohort. White labels are sampled claims. Companion: @tbl-spec-table. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024.")'
+#| fig-width: 8
+#| fig-height: 5
+f_spec()
+```
+
+**Only `r N$cm_prim$text` of the patients are managed in primary care alone, and `r N$cov_hosp$text` have no primary-care claim in the sample.** Another `r N$cm_both$text` of the patients have both primary-care and hospital claims, `r N$cm_hosp_ns$text` are seen at a hospital without a psychiatric specialist and `r N$cm_spec$text` are seen only by a psychiatric specialist in hospital (@fig-care-mix, @tbl-coverage). A patient without a primary-care claim may still have been seen in primary care, because capitation pays for primary care. The figure therefore shows where the diagnosis was recorded.
+
+```{r}
+#| label: fig-care-mix
+#| fig-cap: "**Fewer than one patient in five is managed in primary care alone.** Share of the cohort by the combination of levels that recorded a claim, unit is unique patients. Companion: @tbl-care-mix. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4
+f_care_mix()
+```
+
+```{r}
+#| label: tbl-coverage
+#| tbl-cap: "Levels of care that each patient touched, unit is unique patients"
+t_coverage()
+```
+
+*Note.* Primary care is paid by capitation, so a claim marks the recording of a diagnosis and not every contact. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+### Primary-care claims {#sec-rq3-primary}
+
+**Primary-care claims for depression, anxiety and stress reactions grew `r N$fk_fold$text`-fold in number, and hospital outpatient claims grew `r N$ho_fold$text`-fold, so the primary-care share of qualifying claims stayed near one fifth.** Weighted primary-care claims rose from `r N$fk15c$text` in 2015 to `r N$fk24c$text` in 2024 and hospital outpatient claims from `r N$ho15c$text` to `r N$ho24c$text` (@fig-util). Primary care accounted for `r N$fk_share15$text` of qualifying claims in 2015 and `r N$fk_share24$text` in 2024. Primary-care claims per 100,000 members rose from `r N$fk15$text` to `r N$fk24$text` (@fig-fktp-rate). The rate counts claims, so the rate is higher than the served rate of patients. Primary-care claims did grow, but the low base preserved the mix of care settings.
+
+```{r}
+#| label: fig-util
+#| fig-cap: "**Hospital outpatient claims dominate and grow fastest.** Weighted qualifying claims by level of care, thousands, unit is claims. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4.6
+f_util()
+```
+
+```{r}
+#| label: fig-fktp-rate
+#| fig-cap: !expr 'paste0("**Primary-care claims for common mental disorders rose from ", N$fk15$text, " to ", N$fk24$text, " per 100,000 members.** Weighted qualifying primary-care claims at a puskesmas or primary clinic per 100,000 members, unit is claims. Companion: @tbl-fktp-year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-width: 8
+#| fig-height: 4.4
+f_fktp_rate()
+```
+
+**The diagnostic mix of primary-care claims resembles the mix of the cohort, with anxiety ahead of depression.** Anxiety and phobic disorders account for `r N$fkdx_anx$text` of the sampled primary-care claims, depression `r N$fkdx_dep$text` and stress and adjustment reactions `r N$fkdx_str$text` (@tbl-fktp-dx). Where primary care records depression, anxiety and stress reactions, the diagnostic spectrum is the same as the hospital spectrum and is not limited to the mild end.
+
+```{r}
+#| label: tbl-fktp-dx
+#| tbl-cap: "Diagnoses recorded in primary-care claims, unit is claims"
+t_fktp_dx()
+```
+
+*Note.* The denominator is sampled primary-care claims. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+### Referral {#sec-rq3-referral}
+
+**The referral series is reported and set aside, because the field behind the series describes the recording of the field more than referral for depression and anxiety.** The share of hospital claims with a recorded primary-care referral number was `r N$ref15$text` in 2015 and 2016, `r N$ref18$text` in 2018, `r N$ref19$text` in 2019 and `r N$ref20$text` in 2020, and `r N$ref24$text` in 2024 (@tbl-referral). The series covers all `r N$n_raw_claims$text` hospital claims among the `r N$n_hosp$text` hospital patients, regardless of diagnosis. The linkage field is incomplete, so the analysis treats the share as a lower bound. Where a referring facility is recorded, a puskesmas accounts for `r N$ref_pusk$text` of the referrals, a primary clinic `r N$ref_clin$text`, a hospital `r N$ref_hosp$text` and a general practitioner `r N$ref_gp$text` (@tbl-referrer). The analysis draws no conclusion about referral from primary care. The pathway findings instead use the directly observed levels of care recorded for each patient.
+
+```{r}
+#| label: tbl-referral
+#| tbl-cap: "Hospital claims with a recorded primary-care referral number, by year"
+t_referral()
+```
+
+*Note.* Share of all hospital claims of the patients with a hospital claim. The series is a lower bound on referral and is not a referral rate. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-referrer
+#| tbl-cap: "Type of referring facility where a referrer is recorded, unit is referred hospital claims"
+t_referrer()
+```
+
+*Note.* Conditional on a referrer being recorded; categories below 50 sampled referrals are omitted. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+## RQ4: Do patients stay in care? {#sec-rq4}
+
+### Visits and retention {#sec-rq4-visits}
+
+**Exactly one visit in the ten years is recorded for `r N$visit_single$text` of the patients, and the median patient has `r N$visit_med$text` visits.** A visit is a qualifying claim (@fig-visit-band). Of the patients, `r N$visit_ge3$text` have three or more visits, representing `r N$visit_ge3_wt$text` weighted patients (@tbl-continuity). Among patients with repeated visits, contacts are frequent. The median gap between consecutive visits is `r N$gap_med$text` days, while `r N$gap180$text` of the gaps exceed 180 days and `r N$gap365$text` exceed 365 days. The cohort therefore divides into a group receiving regular contact and a larger group receiving one contact. The pattern points more to entry into treatment than to sparse treatment.
+
+```{r}
+#| label: fig-visit-band
+#| fig-cap: !expr 'paste0("**The modal patient is seen once and not again.** Lifetime visit count across 2015 to 2024, unit is unique patients; ", N$visit_single$text, " of the patients have one visit. White labels are sampled patients. Companion: @tbl-visit-band. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024.")'
+#| fig-width: 8
+#| fig-height: 4.2
+f_visit_band()
+```
+
+```{r}
+#| label: tbl-continuity
+#| tbl-cap: "Visit frequency and spacing, unit as stated per row"
+t_repeat_summary()
+```
+
+*Note.* The summary table of visit bands reduced the whole cohort to one row. The analysis therefore uses visit bands recalculated from the patient table (@tbl-visit-band). *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+**Two patients in three who could be observed in a later year appear in one calendar year only.** Of `r N$ret_n$text` patients with at least one later year of possible observation, `r N$ret_pct$text` appear again and `r N$ret_single$text` patients, `r N$ret_single_pct$text`, appear in exactly one calendar year (@fig-retention). Any qualifying claim in any later year meets the loosest available threshold for retention, yet `r N$ret_single_pct$text` of the patients do not meet the threshold. The claims cannot show whether the patients are treated elsewhere, for example by a private provider outside JKN.
+
+```{r}
+#| label: fig-retention
+#| fig-cap: !expr 'paste0("**Two thirds of the patients appear in a single calendar year and do not return.** Patients with at least one later year available to be observed in, unit is unique patients; ", N$ret_single_pct$text, " appear in one calendar year only. Companion: @tbl-retention. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024.")'
+#| fig-width: 8
+#| fig-height: 4.2
+f_retention()
+```
+
+### Contact after psychiatric discharge {#sec-rq4-fuh}
+
+**An outpatient contact follows `r N$fuh7$text` of inpatient discharges within 7 days and `r N$fuh30$text` within 30 days, so seven discharges in ten have no recorded outpatient contact within a month.** The indicator follows the NCQA definition: a contact is a further qualifying claim in primary care or hospital outpatient care. The indicator covers `r N$fuh_n$text` observed discharges (@fig-fuh). The first weeks after psychiatric discharge carry a high risk: a meta-analysis found a pooled suicide rate of `r N$c_chung$text` per 100,000 person-years after discharge from psychiatric facilities [@chung2017]. Claims cannot show whether a person improved. Claims show whether the scheme paid for a further qualifying contact after discharge and record no contact for the large majority of discharges. The indicator is a lower bound, because a contact coded with another diagnosis or made outside JKN is not counted.
+
+```{r}
+#| label: fig-fuh
+#| fig-cap: !expr 'paste0("**Seven in ten inpatient discharges have no outpatient contact within a month.** Outpatient contact after an inpatient discharge with a qualifying diagnosis, unit is discharges; ", N$fuh7$text, " within 7 days and ", N$fuh30$text, " within 30 days. Companion: @tbl-fuh. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024.")'
+#| fig-width: 8
+#| fig-height: 4
+f_fuh()
+```
+
+### Self-harm coding {#sec-rq4-selfharm}
+
+**Intentional self-harm is almost absent from the hospital claims of the whole sample, so claims cannot be used to monitor suicidality.** An intentional self-harm code (X60 to X84) appears on `r N$sh_claims$text` hospital claims of `r N$sh_pts$text` patients, and a suicidal-ideation code (R45.8) on `r N$sh_ide$text` claims (@tbl-selfharm). The scan covers all hospital claims of the regular sample from 2015 to 2024, including claims outside the cohort, so the counts are small compared with the `r N$n_any_hosp$text` sampled members with any hospital claim. The count measures how often claims code self-harm, not how often self-harm occurs. Depression and anxiety are associated with raised suicide risk [@hawton2013], and studies requiring suicide outcomes must use another source.
+
+```{r}
+#| label: tbl-selfharm
+#| tbl-cap: "Self-harm and suicidal-ideation coding in the hospital claims of the sample, unit as stated per row"
+t_selfharm()
+```
+
+*Note.* The first three rows count all hospital claims of the regular sample from 2015 to 2024; the cohort size is shown for comparison. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+## RQ5: What happens to the patients who are admitted? {#sec-rq5}
+
+### Admission, severity and length of stay {#sec-rq5-stay}
+
+**Inpatient admissions are `r N$inp_share$text` of the hospital claims, so care for depression and anxiety under JKN is overwhelmingly ambulatory.** The cohort has `r N$n_inp$text` inpatient episodes among `r N$n_hosp_claims$text` qualifying hospital claims, and the facilities are `r N$own_pub$text` public and `r N$own_priv$text` private (@tbl-setting). The recorded severity level is the INA-CBG severity level, a coding measure designed around physical complications. The level does not measure psychiatric acuity. Of the inpatient episodes, `r N$sev2$text` are coded mild, `r N$sev3$text` moderate and `r N$sev4$text` severe, and every inpatient episode carries a code of 2, 3 or 4 (@fig-severity). No finding relies on the severity code.
+
+```{r}
+#| label: tbl-setting
+#| tbl-cap: "Care setting and facility ownership, unit is qualifying hospital claims"
+t_setting()
+```
+
+*Note.* Share of the sampled qualifying hospital claims. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: fig-severity
+#| fig-cap: !expr 'paste0("**Of the inpatient episodes, ", N$sev2$text, " are coded mild.** Recorded case-mix severity of inpatient episodes (INA-CBG level: 2 mild, 3 moderate, 4 severe), unit is inpatient episodes; labels give the share and the number of sampled episodes. Companion: @tbl-severity. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024.")'
+#| fig-width: 8
+#| fig-height: 3.8
+f_severity()
+```
+
+**Depression admissions last a mean of `r N$los_dep$text` days, twice the `r N$los_anx$text` days of anxiety admissions.** The median stay is `r N$los_dep_med$text` days for depression and `r N$los_anx_med$text` days for anxiety, and the upper quartile is `r N$los_dep_q3$text` days against `r N$los_anx_q3$text` (@fig-los). An admission for depression is often for risk or for the failure of outpatient treatment and needs observation, while an anxiety admission is more often a short crisis contact. The claims do not test the interpretation. Depression admissions therefore drive the cost per episode even though anxiety drives volume. Stays are longest in psychiatric hospitals, averaging `r N$los_rsj$text` days against `r N$los_c$text` days in class C hospitals (@tbl-los-class).
+
+```{r}
+#| label: fig-los
+#| fig-cap: !expr 'paste0("**Depression admissions run twice as long as anxiety admissions.** Mean inpatient length of stay by highest-priority diagnostic group, unit is inpatient episodes; labels give the mean stay and the number of episodes. Companion: @tbl-los. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024.")'
+#| fig-width: 8
+#| fig-height: 4
+f_los()
+```
+
+```{r}
+#| label: tbl-los-class
+#| tbl-cap: "Length of stay by hospital class, unit is inpatient episodes"
+t_los_class()
+```
+
+*Note.* RS, hospital; RSJ, psychiatric hospital. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+### Comorbidity {#sec-rq5-comorbid}
+
+**Of the patients with a hospital claim, `r N$co_none$text` carry none of the five tracked conditions, `r N$co_one$text` carry one, `r N$co_two$text` two and `r N$co_3$text` three or more.** The five conditions identified in hospital-claim diagnosis fields are hypertension, diabetes, ischaemic heart disease, substance use and sleep disorder. A missing field is not a diagnosis (@fig-comorbid-count). The patients are young, and recorded physical illness is modest. Physical illness is more common among people with severe mental disorders [@dehert2011], and the recorded figures are lower bounds because primary care and care outside JKN are not in the hospital claims.
+
+```{r}
+#| label: fig-comorbid-count
+#| fig-cap: !expr 'paste0("**Of the patients with a hospital claim, ", N$co_none$text, " carry none of the five tracked conditions.** Count of the five tracked comorbid conditions recorded anywhere in the hospital claims of the patient, unit is unique patients. Companion: @tbl-comorbid-count. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024.")'
+#| fig-width: 8
+#| fig-height: 4
+f_comorbid_count()
+```
+
+**Hypertension is recorded for `r N$co_ht$text` of the patients with a hospital claim, psychosis or schizophrenia for `r N$co_psy$text`, ischaemic heart disease for `r N$co_ihd$text` and diabetes for `r N$co_dm$text`.** Stroke is recorded for `r N$co_stroke$text`, bipolar disorder for `r N$co_bip$text`, sleep disorder for `r N$co_sleep$text` and substance use for `r N$co_sub$text` (@fig-comorbid). The psychosis figure needs care in interpretation. The case definition excludes severe mental illness as a diagnostic group, and cannot exclude people, so `r N$co_psy$text` of the patients carry an F20 to F29 code somewhere in the hospital claims. The cohort therefore comprises people who received a diagnosis of depression, anxiety or a stress reaction at some time, including people with other diagnoses.
+
+```{r}
+#| label: fig-comorbid
+#| fig-cap: !expr 'paste0("**One patient in ", N$co_psy_oneIn$text, " with a hospital claim also carries a psychosis code.** Share of the patients with a hospital claim with each comorbid diagnosis recorded anywhere in the hospital claims, unit is unique patients. Companion: @tbl-comorbid. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024.")'
+#| fig-width: 8
+#| fig-height: 4.6
+f_comorbid()
+```
+
+### Mortality {#sec-rq5-mortality}
+
+**Crude all-cause mortality across the ten years is `r N$mort_crude$text`, and inpatient case fatality is `r N$cfr$text`.** The membership file records `r N$mort_n$text` deaths among `r N$n_cohort$text` patients, and `r N$cfr_deaths$text` patients died during an admission of `r N$n_inp$text` inpatient episodes (@tbl-mortality). The crude figure is low, reflecting a young cohort rather than good outcomes. The claims do not record the cause of death, so the claims cannot establish whether deaths were due to the mental disorder. With almost no self-harm coding, the data also cannot support conclusions about suicide. Mortality among people with mental disorders is higher than in the general population [@walker2015], so the recorded figure is a lower bound.
+
+```{r}
+#| label: tbl-mortality
+#| tbl-cap: "Mortality in the cohort, unit as stated per row"
+t_mortality()
+```
+
+*Note.* All-cause deaths come from the death-year field of the membership file and are not attributed to mental illness. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+## RQ6: What does the care cost the scheme? {#sec-rq6}
+
+### Spending by year and by setting {#sec-rq6-year}
+
+**Spending on hospital claims for depression, anxiety and stress reactions rose from IDR `r N$ct15$text` billion in 2015 to IDR `r N$ct24$text` billion in 2024 on the verified amount. The rise follows the number of claims and not the price of a claim.** The number of claims rose `r N$cl_fold$text`-fold, while the mean claim fell from IDR `r N$mc15$text` to IDR `r N$mc24$text` (@fig-cost). Spending totalled IDR `r N$ct_total$text` billion over the ten years. The earlier analysis of gallbladder claims in the same sample found spending of IDR `r N$c_gb_total$text` billion on the verified amount, about `r N$gb_ratio$text` times as much. The comparison shows the small financial footprint of the treatment gap without arguing that gallstones are over-treated.
+
+```{r}
+#| label: fig-cost
+#| fig-cap: !expr 'paste0("**Total spending rose from IDR ", N$ct15$text, " billion in 2015 to IDR ", N$ct24$text, " billion in 2024, and the median claim rose slowly.** Weighted claim value in billion rupiah (upper panel) and median claim value in thousand rupiah (lower panel), verified amounts (FKL48), unit is claims. Companion: @tbl-cost-year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-width: 8
+#| fig-height: 5
+f_cost()
+```
+
+**One admission costs `r N$uc_ratio$text` times as much as one psychiatric outpatient claim, and inpatient care is `r N$inp_claim_share$text` of the claims and `r N$inp_spend_share$text` of the spending.** An admission averages IDR `r N$uc_inp$text` million and a psychiatric outpatient claim IDR `r N$uc_out$text` thousand (@fig-unit-cost). Psychiatric outpatient care represents IDR `r N$cs_out$text` billion across `r N$cs_out_n$text` claims, and `r N$n_inp$text` inpatient episodes represent IDR `r N$cs_inp$text` billion (@tbl-cost-category). The outpatient follow-up contact, absent after seven discharges in ten, costs about `r N$out_over_inp$text` of the preceding admission. Preventing a fraction of readmissions would therefore pay for many contacts, but the claims do not test the cost argument.
+
+```{r}
+#| label: fig-unit-cost
+#| fig-cap: !expr 'paste0("**One admission costs what ", N$uc_ratio$text, " psychiatric outpatient claims cost.** Mean claim value by care category, million rupiah, verified amounts (FKL48), unit is claims; labels give the mean and the number of claims. Companion: @tbl-cost-category. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-width: 8
+#| fig-height: 4
+f_unit_cost()
+```
+
+```{r}
+#| label: tbl-cost-category
+#| tbl-cap: "Where spending goes, by care category, unit is claims"
+t_cost_setting()
+```
+
+*Note.* Verified amounts (FKL48), rupiah. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+### Diagnostic groups and packages {#sec-rq6-groups}
+
+**Spending by diagnostic group follows the number of claims and not the cost of a claim.** Anxiety and phobic disorders account for IDR `r N$cg_anx$text` billion on `r N$cg_anx_n$text` claims, depression IDR `r N$cg_dep$text` billion on `r N$cg_dep_n$text` claims, and stress and adjustment reactions IDR `r N$cg_str$text` billion on `r N$cg_str_n$text` claims (@fig-cost-group). The mean claim is highest for stress and adjustment reactions (IDR `r N$cg_str_mean$text`) and lowest for anxiety (IDR `r N$cg_anx_mean$text`), so spending and claim volume rank in the same order. The pattern fits a service dominated by outpatient contacts.
+
+```{r}
+#| label: fig-cost-group
+#| fig-cap: !expr 'paste0("**Spending by diagnostic group follows volume and not the cost of a claim.** Total claim value 2015 to 2024 by highest-priority diagnostic group, billion rupiah, verified amounts (FKL48), unit is claims. Companion: @tbl-cost-group. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-width: 8
+#| fig-height: 4
+f_cost_group()
+```
+
+**The costliest package is a generic chronic-disease outpatient package, and several of the ten costliest packages are physical-care packages entering the cost because the case definition counts a qualifying code in any diagnosis field.** The package for other minor chronic disease accounts for IDR `r N$cbg1_bil$text` billion, `r N$cbg1_share$text` of the spending, on `r N$cbg1_n$text` claims (@tbl-cbg). Mechanical ventilation, a major amputation and a non-complex respiratory procedure appear among the ten costliest packages with `r N$cbg_phys_n$text` claims in all and IDR `r N$cbg_phys_bil$text` billion. The claims record the cost of physical care received by patients with a qualifying code. The claims cannot show whether the mental disorder shaped the physical care.
+
+```{r}
+#| label: tbl-cbg
+#| tbl-cap: "The ten costliest INA-CBG packages, unit is claims"
+t_cbg()
+```
+
+*Note.* Verified amounts (FKL48) are in rupiah. Package names and any numeric package codes come from the INA-CBG grouper. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+### Concentration of spending {#sec-rq6-pareto}
+
+**The costliest 1% of patients carry `r N$pareto1$text` of the spending and the costliest 10% carry `r N$pareto10$text`.** The shares are `r N$pareto5$text` for the costliest 5% and `r N$pareto20$text` for the costliest 20% (@fig-pareto). The earlier analysis of gallbladder claims in the same sample found `r N$c_gb_p1$text` and `r N$c_gb_p10$text` for the costliest 1% and 10% on the verified amount, so spending on common mental disorders is more concentrated. A small number of very costly physical-care claims account for part of the concentration (@tbl-cbg), as do admitted patients, each of whom costs many times an outpatient patient.
+
+```{r}
+#| label: fig-pareto
+#| fig-cap: !expr 'paste0("**The costliest 1% of patients carry ", N$pareto1$text, " of the spending.** Cumulative share of claim value (verified amounts, FKL48) held by the top n per cent of patients by spending, unit is unique patients. Companion: @tbl-pareto. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-width: 8
+#| fig-height: 4.2
+f_pareto()
+```
+
+## RQ7: How unequal is access? {#sec-rq7}
+
+### Representation and membership segment {#sec-rq7-segment}
+
+**Patients from the two subsidised segments and from class III wards are under-represented, and the share of self-paying members among served patients is about twice the share of self-paying members in JKN.** The representation ratio is `r N$rep_apbn$text` for centrally subsidised members and `r N$rep_apbd$text` for regionally subsidised members, against `r N$rep_pbpu$text` for self-paying members (@fig-repr). The ratio is `r N$rep_c3$text` for ward class III and `r N$rep_c1$text` for class I. The lowest ratio across all groups is `r N$rep_mp$text` for Maluku and Papua, followed by `r N$rep_u18$text` for children under 18 years.
+
+```{r}
+#| label: fig-repr
+#| fig-cap: "**Subsidised members, class III wards and Maluku and Papua are the most under-represented among served patients.** Share of served patients divided by share of JKN members, by membership segment, ward class and island. The vertical line is proportional representation. Companion: @tbl-repr. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 5
+f_repr()
+```
+
+**Self-paying members are served at `r N$ses_pbpu$text` per 1,000 members and centrally subsidised members at `r N$ses_apbn$text`, a `r N$ses_ratio$text`-fold difference.** The two subsidised segments have the lowest rates and the three other segments the highest (@fig-ses). The ranking is clear, but the mechanism cannot be identified. Subsidised members may have less mental illness, be less likely to recognise a mental disorder as a medical problem, face higher indirect costs of attending, or live further from the psychiatric services in the pathway. The claims cannot separate the four explanations. A pathway dependent on a scarce specialist cadre in urban hospitals would produce the gradient even if need were equal across segments. The reading agrees with the inverse care law [@hart1971; @lund2018].
+
+```{r}
+#| label: fig-ses
+#| fig-cap: !expr 'paste0("**Self-paying members reach care at ", N$ses_ratio$text, " times the rate of centrally subsidised members.** Weighted served patients per 1,000 members of each segment, cumulative 2015 to 2024, unit is unique patients. Companion: @tbl-ses. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-width: 8
+#| fig-height: 4.4
+f_ses()
+```
+
+### Island and province {#sec-rq7-geography}
+
+**Maluku and Papua are served at about a quarter of the Sulawesi rate and at less than a third of the Java rate.** The cumulative served rate is `r N$isl_sul$text` per 100,000 members in Sulawesi, `r N$isl_bali$text` in Bali and Nusa Tenggara, `r N$isl_java$text` in Java, `r N$isl_kal$text` in Kalimantan, `r N$isl_sum$text` in Sumatra and `r N$isl_mp$text` in Maluku and Papua (@fig-island). Java’s rate falls short of the highest, and the data cannot explain why. The served rate may reflect local service configuration more than national totals. The eastern deficit remains at the bottom in every geographic comparison in the paper.
+
+```{r}
+#| label: fig-island
+#| fig-cap: !expr 'paste0("**Maluku and Papua are served at about a quarter of the Sulawesi rate.** Cumulative weighted served patients over weighted members, 2015 to 2024, unit is unique patients. Companion: @tbl-island. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-width: 8
+#| fig-height: 4.2
+f_island()
+```
+
+**Provincial served rates span `r N$prov_fold$text`-fold, from `r N$prov_hi$text` per 100,000 members in `r N$prov_hi_name$text` to `r N$prov_lo$text` in `r N$prov_lo_name$text`, and the gradient is consistent with detection and access more than with burden.** A province at the bottom of the ranking is not shown to be healthier, because the system reaches about two in a hundred people with depression. A low rate may mean depression is not being detected (@fig-prov). The claims cannot separate lower burden from lower detection or access. The provinces at the bottom of the ranking are `r N$prov_bot3$text`. The rates use each patient’s claim province. Using the member-record province instead changes individual rates by up to a sixth (@sec-data-gate). District rates are not reported. Of the districts, `r N$dist_n$text` have at least one sampled patient, `r N$dist_lt10$text` have fewer than 10 sampled patients, and the median is `r N$dist_med$text` patients per district (@tbl-district). The patient weight reaches `r N$w_max$text`, against a mean of `r N$w_mean$text`, so a district rate would reflect the weight more than a measurement.
+
+```{r}
+#| label: fig-prov
+#| fig-cap: !expr 'paste0("**Provincial served rates span more than thirteenfold, and a low rate is not shown to mean lower burden.** Cumulative weighted served patients over weighted members, 2015 to 2024, by province, unit is unique patients; the colour marks the island group. Companion: @tbl-prov. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-width: 8
+#| fig-height: 8.5
+f_prov()
+```
+
+```{r}
+#| label: tbl-district
+#| tbl-cap: "Coverage of the sample by district, unit is districts"
+t_district()
+```
+
+*Note.* District rates are not reported, because most districts have single-digit observations. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.

@@ -1,0 +1,39 @@
+# Conceptual framework and hypotheses {#sec-framework}
+
+Claims record a person with depression, anxiety or a stress reaction only when the person uses a covered service and the service is coded (@fig-framework). Claims therefore reflect how many people with a disorder reach a JKN-covered service, the services those people use, how facilities code and bill services, and what lies outside claims. The hypotheses state what claims should show if the pathway in @sec-intro applies. @tbl-hypotheses shows the expected pattern in claims for each hypothesis. After earlier results from the same data were known, the hypotheses were written to organise the analysis. The hypotheses are not pre-registered. The analysis assesses each hypothesis descriptively, without estimation.
+
+```{r}
+#| label: fig-framework
+#| fig-cap: "**Conceptual framework: the care pathway of a person with depression, anxiety or a stress reaction in JKN, what claims record at each step and what lies outside claims.** The diagram is conceptual and no arrow was estimated. The upper row is the care pathway, the dashed lines lead to what claims record at each step, and the hypotheses H1 to H7 above each step are stated in @tbl-hypotheses. Sources: Riskesdas 2018; Kohn et al. (2004); framework developed for the paper."
+#| fig-width: 8
+#| fig-height: 5
+f_framework()
+```
+
+The first hypothesis concerns how many people with a disorder appear in claims. If the national survey reflects the community burden, claims should record only a small fraction of people with depression, as in the literature on the treatment gap (H1) [@kohn2004; @thornicroft2017]. The second hypothesis is that the served population is younger and more often female than the membership. In national samples worldwide, depression is diagnosed more often in women than in men [@salk2017], and a somatic presentation lowers recognition of depression and anxiety by primary-care physicians [@kirmayer1993]. A somatic presentation could make older adults less likely to appear in claims (H2). Two hypotheses concern the care pathway and continuity. The third is that hospital clinics deliver most care and psychiatric specialists deliver most hospital care, while primary care carries a minority of claims (H3). The fourth is that many patients are seen once without returning in a later year and that outpatient contact follows only a minority of psychiatric discharges, although the first weeks after discharge carry a high risk of suicide [@chung2017; @ncqa2024] (H4). The fifth hypothesis is that admissions are a small share of hospital claims, that stays are longer for depression than for anxiety, and that physical illness is recorded for a minority of young patients, although physical illness is more common among people with severe mental disorders [@dehert2011] (H5). The sixth is that spending follows the volume of outpatient contacts, an admission costs far more than an outpatient claim, and a small share of patients accounts for a large share of spending (H6). The seventh hypothesis anticipates unequal access as described by the inverse care law, with care less available where need is greater [@hart1971; @lund2018], so lower served rates are expected among centrally subsidised members and in the eastern islands (H7).
+
+```{r}
+#| label: tbl-hypotheses
+#| tbl-cap: "Hypotheses, what claims should show, the research question each concerns and the data still required"
+tab(data.frame(
+  Hypothesis = paste0("H", 1:7),
+  `What claims should show` = c(
+    "Patients served in a year are a small fraction of the community prevalence of depression",
+    "Patients are more often female and younger than members, and adults aged 60 years and older are under-represented",
+    "Most patients are seen in hospital; psychiatric specialists deliver most hospital care; primary care carries a minority of claims",
+    "Many patients are seen once and not again in a later year; an outpatient contact follows a minority of psychiatric discharges",
+    "Admissions are a small share of hospital claims; stays are longer for depression than for anxiety; physical conditions are recorded for a minority of patients",
+    "Spending follows outpatient volume; an admission costs many times an outpatient claim; a small share of patients carries a large share of spending",
+    "Served rates are lower among centrally subsidised members and in Maluku and Papua than in other groups and regions"),
+  `Research question` = c("RQ1", "RQ2", "RQ3", "RQ4", "RQ5", "RQ6", "RQ7"),
+  `Data still required` = c("Community survey linked to claims",
+                            "Complete primary-care encounters, including somatic presentations",
+                            "Psychiatrists and community services by district; complete primary-care encounters and referral codes",
+                            "Dispensing of antidepressants; contacts outside claims; a complete record of deaths",
+                            "Clinical severity; all primary-care and non-JKN diagnoses",
+                            "Medicines bought outside claims; the cost of primary-care capitation",
+                            "Household income; supply of services by district"),
+  check.names = FALSE))
+```
+
+*Note.* FKTP, primary-care facility; FKRTL, referral facility (hospital). *Source:* framework developed for the paper from the sources cited in the text.
